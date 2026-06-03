@@ -1,11 +1,21 @@
 import styles from "../styles/Education.module.css";
-export default function Education({ education, setEducation }) {
+export default function Education({
+  education,
+  educationList,
+  setEducationList,
+}) {
   function handleChange(e) {
     const { name, value } = e.target;
-    setEducation({
-      ...education,
-      [name]: value,
-    });
+
+    setEducationList(
+      educationList.map((item) =>
+        item.id === education.id ? { ...item, [name]: value } : { ...item },
+      ),
+    );
+  }
+
+  function handleDelete() {
+    setEducationList(educationList.filter((item) => item.id !== education.id));
   }
 
   return (
@@ -55,6 +65,9 @@ export default function Education({ education, setEducation }) {
           onChange={handleChange}
         />
       </div>
+      <button type="button" onClick={handleDelete}>
+        Delete
+      </button>
     </form>
   );
 }

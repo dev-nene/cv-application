@@ -2,11 +2,19 @@ import { useState } from "react";
 import "./App.css";
 import GeneralInfo from "./components/GeneralInfo";
 import Preview from "./components/Preview";
-import Education from "./components/Education";
+import EducationSection from "./components/EducationSection";
 
 function App() {
   const [generalInfo, setGeneralInfo] = useState({});
-  const [education, setEducation] = useState({});
+  const [educationList, setEducationList] = useState([
+    {
+      id: crypto.randomUUID(),
+      school: "",
+      degree: "",
+      startDate: "",
+      endDate: "",
+    },
+  ]);
 
   return (
     <div className="app-main">
@@ -15,10 +23,13 @@ function App() {
           generalInfo={generalInfo}
           setGeneralInfo={setGeneralInfo}
         />
-        <Education education={education} setEducation={setEducation} />
+        <EducationSection
+          educationList={educationList}
+          setEducationList={setEducationList}
+        />
       </div>
       <div className="preview">
-        <Preview generalInfo={generalInfo} education={education}/>
+        <Preview generalInfo={generalInfo} educationList={educationList} />
       </div>
     </div>
   );
